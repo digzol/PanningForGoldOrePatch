@@ -26,13 +26,6 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Include="AlphaSkills">
-      <HintPath>..\..\..\..\..\..\workshop\content\294100\3448953006\1.6\Assemblies\AlphaSkills.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-
   <PropertyGroup>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>

@@ -1,5 +1,4 @@
-﻿using AlphaSkills;
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System.Reflection;
 using Verse;
@@ -35,8 +34,7 @@ namespace PanningForGoldOrePatch
             {
                 Log.Message($"[{(nameof(ModEntry))}] Patching Alpha Skill's ExtraYields patch...");
                 harmony.Patch(
-                    original: AccessTools.Method(typeof(AlphaSkills_Mineable_TrySpawnYield_Patch),
-                                                 nameof(AlphaSkills_Mineable_TrySpawnYield_Patch.ExtraYields),
+                    original: AccessTools.Method("AlphaSkills.AlphaSkills_Mineable_TrySpawnYield_Patch:ExtraYields",
                                                  new Type[] { typeof(Map), typeof(bool), typeof(Pawn), typeof(Mineable) }),
                     transpiler: new HarmonyMethod(typeof(PanningForGoldOre_AlphaSkills_ExtraYields_Patch_Patch), nameof(ExtraYields_Transpiler))
                 );
