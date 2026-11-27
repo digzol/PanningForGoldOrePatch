@@ -16,12 +16,12 @@ namespace PanningForGoldOrePatch
 
             if (s_goldOreDef != null)
             {
-                var harmony = new Harmony(nameof(ModEntry));
+                var harmony = new Harmony(nameof(PanningForGoldOrePatch));
                 PanningForGoldOre_AlphaSkills_ExtraYields_Patch_Patch.Apply(harmony);
             }
             else
             {
-                Log.Message($"[{(nameof(ModEntry))}] Expected DankPyon_GoldOre to be loaded but it was not found. The patch won't be applied.");
+                Log.Message($"[{(nameof(PanningForGoldOrePatch))}] Expected DankPyon_GoldOre to be loaded but it was not found. The patch won't be applied.");
             }
         }
 
@@ -32,7 +32,7 @@ namespace PanningForGoldOrePatch
 
             public static void Apply(Harmony harmony)
             {
-                Log.Message($"[{(nameof(ModEntry))}] Patching Alpha Skill's ExtraYields patch...");
+                Log.Message($"[{(nameof(PanningForGoldOrePatch))}] Patching Alpha Skill's ExtraYields patch...");
                 harmony.Patch(
                     original: AccessTools.Method("AlphaSkills.AlphaSkills_Mineable_TrySpawnYield_Patch:ExtraYields",
                                                  new Type[] { typeof(Map), typeof(bool), typeof(Pawn), typeof(Mineable) }),
@@ -54,9 +54,9 @@ namespace PanningForGoldOrePatch
                 }
 
                 if (replaced != 1)
-                    Log.Warning($"[{(nameof(ModEntry))}] Expected to replace 1 ThingDefOf.Gold, replaced {replaced} instead.");
+                    Log.Warning($"[{(nameof(PanningForGoldOrePatch))}] Expected to replace 1 ThingDefOf.Gold, replaced {replaced} instead.");
                 else
-                    Log.Message($"[{(nameof(ModEntry))}] Successfully replaced 1 instance of ThingDefOf.Gold.");
+                    Log.Message($"[{(nameof(PanningForGoldOrePatch))}] Successfully replaced 1 instance of ThingDefOf.Gold.");
             }
         }
     }
